@@ -1,0 +1,39 @@
+Database migrations managed with Alembic + SQLAlchemy (async).
+
+## Workflow
+
+**Generate a migration after changing a model:**
+```
+uv run alembic revision --autogenerate -m "describe your change"
+```
+
+**Apply all pending migrations:**
+```
+uv run alembic upgrade head
+```
+
+**Roll back one migration:**
+```
+uv run alembic downgrade -1
+```
+
+**Check current migration version:**
+```
+uv run alembic current
+```
+
+**View migration history:**
+```
+uv run alembic history
+```
+
+## Adding a new model
+
+1. Create the model file and define the SQLAlchemy class inheriting from `Base`.
+2. Add an import for it in `migrations/env.py` so autogenerate can detect it:
+   ```python
+   import app.your_module.models  # noqa: F401
+   ```
+3. Run `uv run alembic revision --autogenerate -m "add your_table table"`.
+4. Review the generated file in `migrations/versions/` before applying.
+5. Run `uv run alembic upgrade head`.
